@@ -61,7 +61,7 @@
 </string>
         </property>
         <property name="text">
-         <string>Просмотреть всех заявки</string>
+         <string>Просмотреть все заявки</string>
         </property>
        </widget>
       </item>
@@ -75,7 +75,7 @@
      <x>0</x>
      <y>0</y>
      <width>500</width>
-     <height>21</height>
+     <height>18</height>
     </rect>
    </property>
   </widget>
