@@ -14,6 +14,6 @@ class User:
     phone: str
     login: str
     password_hash: str
-    user_type: int
+    user_type: UserType
     created_at: str
     is_active: int
