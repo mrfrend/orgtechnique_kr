@@ -6,6 +6,6 @@ from dto.user import User
 class MasterMainWindow(Ui_MainWindow, QMainWindow):
     def __init__(self, user: User) -> None:
         super().__init__()
+        self.setWindowTitle("Окно мастера")
         self.setupUi(self)
         self.user = user
-        self.setWindowTitle("Окно мастера")
