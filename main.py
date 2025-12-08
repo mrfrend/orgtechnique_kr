@@ -1,9 +1,9 @@
-from sys import argv, exit
-from PyQt6.QtWidgets import QApplication, QWidget
+from windows.auth import AuthWindow
+from PyQt6.QtWidgets import QApplication
 
 
 if __name__ == '__main__':
-    app = QApplication(argv)
-    window = QWidget()
+    app = QApplication([])
+    window = AuthWindow()
     window.show()
-    exit(app.exec())
+    app.exec()
