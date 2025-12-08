@@ -61,10 +61,6 @@ CREATE TABLE requests (
     start_date DATE NOT NULL DEFAULT CURRENT_DATE,
     completion_date DATE,
     completion_time INTEGER,
-    work_description TEXT,  -- Описание выполненной работы (вместо отдельной таблицы)
-    parts_used_summary TEXT,  -- Сводка по использованным запчастям
-    hours_spent DECIMAL(5,2),
-    total_cost DECIMAL(10,2),
     is_duplicate BOOLEAN DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (client_id) REFERENCES users(user_id) ON DELETE CASCADE,
@@ -104,9 +100,9 @@ CREATE TABLE attachments (
     request_id INTEGER NOT NULL,
     user_id INTEGER NOT NULL,
     file_name TEXT NOT NULL,
-    file_path TEXT NOT NULL,
-    file_size INTEGER,
     mime_type TEXT,
+    file_size INTEGER,
+    file_data BLOB NOT NULL,
     upload_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     description TEXT,
     FOREIGN KEY (request_id) REFERENCES requests(request_id) ON DELETE CASCADE,

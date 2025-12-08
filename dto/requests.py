@@ -1,4 +1,16 @@
 from dataclasses import dataclass
+from typing import Final
+
+REQUEST_STATUSES: Final[list[str]] = [
+    "Новая",
+    "В обработке",
+    "В процессе ремонта",
+    "Ожидает запчасти",
+    "Готова к выдаче",
+    "Выполнена",
+    "Отменена",
+]
+
 
 @dataclass
 class Request:
@@ -17,3 +29,13 @@ class Request:
     completion_time: str | None
     is_duplicate: bool | None
     created_at: str
+
+
+@dataclass
+class RequestStatusHistory:
+    history_id: int
+    request_id: int
+    status: str
+    changed_by: int
+    change_date: str
+    comment: str | None
