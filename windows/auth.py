@@ -29,21 +29,21 @@ class AuthWindow(Ui_MainWindow, QMainWindow):
             self.main_window = None
             match user_role:
                 case UserType.ADMIN:
-                    self.main_window = AdminMainWindow()
+                    self.main_window = AdminMainWindow(user_info)
                     print("Admin")
                 
                 case UserType.MASTER:
-                    self.main_window = MasterMainWindow()
+                    self.main_window = MasterMainWindow(user_info)
                     print("Master")                
                 case UserType.ORDERER:
-                    self.main_window = MainClientWindow()
+                    self.main_window = MainClientWindow(user_info)
                     print("Orderer")
 
                 case UserType.OPERATOR:
-                    self.main_window = OperatorMainWindow()
+                    self.main_window = OperatorMainWindow(user_info)
                     print("Operator")            
-            # self.main_window.show()
-            # self.close()
+            self.main_window.show()
+            self.close()
 
                     
 
