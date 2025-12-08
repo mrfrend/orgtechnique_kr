@@ -8,3 +8,4 @@ class AdminMainWindow(Ui_MainWindow, QMainWindow):
         super().__init__()
         self.setupUi(self)
         self.user = user
+        self.setWindowTitle("Окно администратора")
